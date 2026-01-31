@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nirmata Sales Intelligence Platform</title>
+    <style>
+        :root {
+            --color-bg-primary: #0a0e1a;
+            --color-bg-secondary: #141925;
+            --color-bg-card: #1a1f2e;
+            --color-border: #2a3142;
+            --color-text-primary: #f1f5f9;
+            --color-text-secondary: #94a3b8;
+            --color-accent: #38bdf8;
+            --color-success: #22c55e;
+            --color-warning: #f59e0b;
+            --color-danger: #ef4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--color-bg-primary);
+            color: var(--color-text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .header {
+            background: var(--color-bg-secondary);
+            padding: 1rem 2rem;
+            border-bottom: 1px solid var(--color-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-accent);
+        }
+
+        .header-status {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .status-badge {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .status-badge.live {
+            background: rgba(34, 197, 94, 0.15);
+            color: var(--color-success);
+            border: 1px solid var(--color-success);
+        }
+
+        .pulse {
+            width: 8px;
+            height: 8px;
+            background: var(--color-success);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.1); }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--color-bg-card);
+            border: 1px solid var(--color-border);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .metric-card {
+            background: var(--color-bg-secondary);
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            padding: 1.25rem;
+        }
+
+        .metric-label {
+            color: var(--color-text-secondary);
+            font-size: 0.875rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-value {
+            font-size: 2rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .metric-trend {
+            font-size: 0.875rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+        }
+
+        .trend-up {
+            background: rgba(34, 197, 94, 0.15);
+            color: var(--color-success);
+        }
+
+        .progress-bar-container {
+            margin-top: 1rem;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--color-bg-primary);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--color-accent), #60a5fa);
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+
+        .gauge-container {
+            position: relative;
+            width: 100%;
+            height: 120px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .gauge {
+            width: 150px;
+            height: 75px;
+            position: relative;
+        }
+
+        .gauge-arc {
+            stroke: var(--color-bg-primary);
+            fill: none;
+            stroke-width: 12;
+        }
+
+        .gauge-fill {
+            stroke: var(--color-accent);
+            fill: none;
+            stroke-width: 12;
+            stroke-linecap: round;
+            transition: stroke-dasharray 1s ease;
+        }
+
+        .gauge-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -20%);
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .objections-list {
+            list-style: none;
+        }
+
+        .objection-item {
+            padding: 0.75rem;
+            background: var(--color-bg-secondary);
+            border-left: 3px solid var(--color-warning);
+            margin-bottom: 0.5rem;
+            border-radius: 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .objection-count {
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--color-warning);
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .talking-points {
+            background: var(--color-bg-secondary);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .talking-point {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+            color: var(--color-text-secondary);
+        }
+
+        .talking-point:last-child {
+            margin-bottom: 0;
+        }
+
+        .bullet {
+            color: var(--color-accent);
+            font-weight: 700;
+        }
+
+        .customer-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .info-label {
+            color: var(--color-text-secondary);
+            font-size: 0.875rem;
+        }
+
+        .info-value {
+            font-weight: 600;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 1rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: var(--color-accent);
+            color: var(--color-bg-primary);
+        }
+
+        .btn-primary:hover {
+            background: #60a5fa;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(56, 189, 248, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--color-bg-secondary);
+            color: var(--color-text-primary);
+            border: 1px solid var(--color-border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--color-bg-primary);
+        }
+
+        .btn-danger {
+            background: rgba(239, 68, 68, 0.15);
+            color: var(--color-danger);
+            border: 1px solid var(--color-danger);
+        }
+
+        .btn-danger:hover {
+            background: rgba(239, 68, 68, 0.25);
+        }
+
+        .transcript-container {
+            max-height: 400px;
+            overflow-y: auto;
+            background: var(--color-bg-secondary);
+            padding: 1rem;
+            border-radius: 8px;
+        }
+
+        .transcript-message {
+            margin-bottom: 1rem;
+            padding: 0.75rem;
+            border-radius: 6px;
+        }
+
+        .transcript-message.agent {
+            background: rgba(56, 189, 248, 0.1);
+            border-left: 3px solid var(--color-accent);
+        }
+
+        .transcript-message.customer {
+            background: rgba(148, 163, 184, 0.1);
+            border-left: 3px solid var(--color-text-secondary);
+        }
+
+        .message-speaker {
+            font-weight: 600;
+            font-size: 0.875rem;
+            margin-bottom: 0.25rem;
+            color: var(--color-accent);
+        }
+
+        .message-speaker.customer {
+            color: var(--color-text-secondary);
+        }
+
+        .chart-container {
+            margin-top: 1rem;
+            height: 200px;
+            display: flex;
+            align-items: flex-end;
+            gap: 0.5rem;
+            padding: 1rem;
+            background: var(--color-bg-secondary);
+            border-radius: 8px;
+        }
+
+        .chart-bar {
+            flex: 1;
+            background: var(--color-accent);
+            border-radius: 4px 4px 0 0;
+            transition: height 0.5s ease;
+            position: relative;
+        }
+
+        .chart-label {
+            position: absolute;
+            bottom: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.75rem;
+            color: var(--color-text-secondary);
+            white-space: nowrap;
+        }
+
+        .sentiment-indicator {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .sentiment-positive {
+            background: rgba(34, 197, 94, 0.15);
+            color: var(--color-success);
+        }
+
+        .sentiment-neutral {
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--color-warning);
+        }
+
+        .demo-controls {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--color-bg-card);
+            border: 1px solid var(--color-border);
+            border-radius: 12px;
+            padding: 1rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .demo-label {
+            font-size: 0.875rem;
+            color: var(--color-text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        @media (max-width: 1024px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">⚛️ NIRMATA SALES INTELLIGENCE</div>
+        <div class="header-status">
+            <div class="status-badge live">
+                <span class="pulse"></span>
+                LIVE CALL IN PROGRESS
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="main-column">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">🎯 Incoming Qualified Lead</h2>
+                    <span class="sentiment-indicator sentiment-positive" id="sentimentIndicator">Warming Up</span>
+                </div>
+
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-label">Sentiment Score</div>
+                        <div class="metric-value">
+                            <span id="sentimentScore">65</span>%
+                            <span class="metric-trend trend-up">▲ +12</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="sentimentBar" style="width: 65%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-label">Buyer Intent</div>
+                        <div class="metric-value">
+                            <span id="intentScore">73</span>%
+                            <span class="metric-trend trend-up">▲ +8</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="intentBar" style="width: 73%; background: linear-gradient(90deg, #22c55e, #16a34a)"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="talking-points">
+                    <h3 style="font-size: 1rem; margin-bottom: 1rem; color: var(--color-accent);">💡 Key Talking Points</h3>
+                    <div class="talking-point">
+                        <span class="bullet">•</span>
+                        <span>Interested in enterprise plan with multi-tenant capabilities</span>
+                    </div>
+                    <div class="talking-point">
+                        <span class="bullet">•</span>
+                        <span>Concerned about implementation timeline (wants Q2 2026 launch)</span>
+                    </div>
+                    <div class="talking-point">
+                        <span class="bullet">•</span>
+                        <span>Budget pre-approved ($150K-$200K annually)</span>
+                    </div>
+                    <div class="talking-point">
+                        <span class="bullet">•</span>
+                        <span>Currently evaluating 2 competitors (mentioned pricing concerns)</span>
+                    </div>
+                </div>
+
+                <div class="card" style="background: var(--color-bg-secondary);">
+                    <h3 style="font-size: 1rem; margin-bottom: 1rem;">⚠️ Recent Objections Raised</h3>
+                    <ul class="objections-list">
+                        <li class="objection-item">
+                            <span>Pricing concerns for enterprise tier</span>
+                            <span class="objection-count">2x</span>
+                        </li>
+                        <li class="objection-item">
+                            <span>Timeline for go-live deployment</span>
+                            <span class="objection-count">3x</span>
+                        </li>
+                        <li class="objection-item">
+                            <span>Integration complexity with existing CRM</span>
+                            <span class="objection-count">1x</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn btn-primary" onclick="acceptTransfer()">✓ ACCEPT TRANSFER</button>
+                    <button class="btn btn-secondary" onclick="addNotes()">📝 ADD NOTES</button>
+                    <button class="btn btn-danger" onclick="declineTransfer()">✗ DECLINE</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">📊 Sentiment Trend Analysis</h2>
+                </div>
+                <div class="chart-container" id="sentimentChart">
+                    <div class="chart-bar" style="height: 40%">
+                        <span class="chart-label">0:30</span>
+                    </div>
+                    <div class="chart-bar" style="height: 55%">
+                        <span class="chart-label">1:00</span>
+                    </div>
+                    <div class="chart-bar" style="height: 50%">
+                        <span class="chart-label">1:30</span>
+                    </div>
+                    <div class="chart-bar" style="height: 65%">
+                        <span class="chart-label">2:00</span>
+                    </div>
+                    <div class="chart-bar" style="height: 70%">
+                        <span class="chart-label">2:30</span>
+                    </div>
+                    <div class="chart-bar" style="height: 65%">
+                        <span class="chart-label">Now</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="sidebar-column">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">👤 Customer Profile</h2>
+                </div>
+                <div class="customer-info">
+                    <div class="info-row">
+                        <span class="info-label">Name</span>
+                        <span class="info-value">Sarah Chen</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Title</span>
+                        <span class="info-value">VP of Sales Operations</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Company</span>
+                        <span class="info-value">TechVenture Solutions</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Company Size</span>
+                        <span class="info-value">250-500 employees</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Industry</span>
+                        <span class="info-value">SaaS / B2B Software</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Last Engagement</span>
+                        <span class="info-value">45 days ago</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Status</span>
+                        <span class="info-value" style="color: var(--color-success);">Re-engaged</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Source</span>
+                        <span class="info-value">ZoomInfo → ATOM</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">💬 Live Transcript</h2>
+                </div>
+                <div class="transcript-container" id="transcriptContainer">
+                    <div class="transcript-message agent">
+                        <div class="message-speaker">ATOM Agent</div>
+                        <div>Hi Sarah, this is Alex from Nirmata AI. I noticed you're exploring sales intelligence solutions. How's your current outbound process working?</div>
+                    </div>
+                    <div class="transcript-message customer">
+                        <div class="message-speaker customer">Sarah Chen</div>
+                        <div>Hi Alex. We're actually looking to scale our outbound operations significantly. Our current setup is pretty manual and we're missing a lot of opportunities.</div>
+                    </div>
+                    <div class="transcript-message agent">
+                        <div class="message-speaker">ATOM Agent</div>
+                        <div>That's a common challenge. Our platform handles real-time sentiment analysis and automated qualification. What's your timeline for implementing a new solution?</div>
+                    </div>
+                    <div class="transcript-message customer">
+                        <div class="message-speaker customer">Sarah Chen</div>
+                        <div>We need something live by Q2 2026. Budget is approved, but I'm concerned about integration complexity with our existing Salesforce setup.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">📈 Call Metrics</h2>
+                </div>
+                <div class="customer-info">
+                    <div class="info-row">
+                        <span class="info-label">Call Duration</span>
+                        <span class="info-value" id="callDuration">2:47</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Qualification Score</span>
+                        <span class="info-value" style="color: var(--color-success);">87/100</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Engagement Level</span>
+                        <span class="info-value">High</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Next Action</span>
+                        <span class="info-value" style="color: var(--color-accent);">Transfer Recommended</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="demo-controls">
+        <div class="demo-label">🎮 Demo Controls</div>
+        <button class="btn btn-secondary" onclick="simulateCallProgress()" style="width: 100%; margin-top: 0.5rem;">Simulate Call Progress</button>
+    </div>
+
+    <script>
+        let callTime = 167;
+        
+        setInterval(() => {
+            callTime++;
+            const minutes = Math.floor(callTime / 60);
+            const seconds = callTime % 60;
+            document.getElementById('callDuration').textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+        }, 1000);
+
+        function simulateCallProgress() {
+            const sentimentScore = document.getElementById('sentimentScore');
+            const intentScore = document.getElementById('intentScore');
+            const sentimentBar = document.getElementById('sentimentBar');
+            const intentBar = document.getElementById('intentBar');
+            const sentimentIndicator = document.getElementById('sentimentIndicator');
+
+            let currentSentiment = parseInt(sentimentScore.textContent);
+            let currentIntent = parseInt(intentScore.textContent);
+
+            const interval = setInterval(() => {
+                if (currentSentiment < 78) {
+                    currentSentiment += Math.floor(Math.random() * 3) + 1;
+                    sentimentScore.textContent = Math.min(currentSentiment, 78);
+                    sentimentBar.style.width = Math.min(currentSentiment, 78) + '%';
+                }
+
+                if (currentIntent < 85) {
+                    currentIntent += Math.floor(Math.random() * 2) + 1;
+                    intentScore.textContent = Math.min(currentIntent, 85);
+                    intentBar.style.width = Math.min(currentIntent, 85) + '%';
+                }
+
+                if (currentSentiment >= 70) {
+                    sentimentIndicator.textContent = 'Highly Positive';
+                    sentimentIndicator.className = 'sentiment-indicator sentiment-positive';
+                }
+
+                if (currentSentiment >= 78 && currentIntent >= 85) {
+                    clearInterval(interval);
+                    showTransferAlert();
+                }
+            }, 800);
+        }
+
+        function showTransferAlert() {
+            const alertDiv = document.createElement('div');
+            alertDiv.style.cssText = `
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                background: var(--color-bg-card);
+                border: 2px solid var(--color-success);
+                border-radius: 12px;
+                padding: 2rem;
+                box-shadow: 0 8px 32px rgba(0, 0, 0, 0.8);
+                z-index: 1000;
+                text-align: center;
+                min-width: 400px;
+            `;
+            alertDiv.innerHTML = `
+                <h2 style="color: var(--color-success); margin-bottom: 1rem;">🎯 High-Quality Lead Qualified!</h2>
+                <p style="color: var(--color-text-secondary); margin-bottom: 1.5rem;">
+                    Both sentiment and intent thresholds exceeded.<br>
+                    Recommended for immediate transfer to senior sales rep.
+                </p>
+                <button class="btn btn-primary" onclick="this.parentElement.remove()" style="margin: 0 auto;">Got It!</button>
+            `;
+            document.body.appendChild(alertDiv);
+        }
+
+        function acceptTransfer() {
+            alert('✓ Transfer accepted! Connecting Sarah Chen to your line with full context...');
+        }
+
+        function addNotes() {
+            const note = prompt('Add notes about this lead:');
+            if (note) {
+                alert('✓ Notes saved: ' + note);
+            }
+        }
+
+        function declineTransfer() {
+            if (confirm('Are you sure you want to decline this transfer? The lead will be re-queued.')) {
+                alert('✗ Transfer declined. Lead returned to queue.');
+            }
+        }
+    </script>
+</body>
+</html>
