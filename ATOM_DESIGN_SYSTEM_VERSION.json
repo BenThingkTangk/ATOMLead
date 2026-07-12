@@ -1,0 +1,32 @@
+{
+  "designSystem": "ATOM + Nirmata Holdings Brand Design Standard",
+  "upstreamVersion": "2.2.2",
+  "upstreamCommit": "4dc80b9",
+  "upstreamRepoKind": "next.js (private)",
+  "appliedTo": "ATOMLead (single-file static app: ATOMLeadGen.html)",
+  "adoptionState": "pilot",
+  "product": "ATOM SalesOS",
+  "endorsement": "ATOM, a Nirmata Holdings company",
+  "canonicalTeal": "#00f0df",
+  "tealLadder": {
+    "core": "#00f0df",
+    "bright": "#5cf7ec",
+    "dim": "#00b6ab",
+    "deep": "#00766e"
+  },
+  "productAccent": {
+    "name": "Iris (SalesOS-only)",
+    "hex": "#c084fc",
+    "governance": "Use only on owned ATOM SalesOS product surfaces. Shared ATOM identity (orbital mark nucleus/electron, live signals, transcript-agent accent) always stays canonical teal."
+  },
+  "surfaceBase": "#050607",
+  "typography": {
+    "display": "Cabinet Grotesk",
+    "body": "Satoshi",
+    "mono": "JetBrains Mono"
+  },
+  "syncMethod": "Inlined, not imported. The app is a single static HTML file with no build toolchain; the canonical source is a Next.js app using CSS modules + 'use client', which cannot be imported here. A curated subset of canonical tokens (teal ladder, surfaces, type, motion, radius, spacing, traffic-light chrome) is mirrored verbatim into the <style> block of ATOMLeadGen.html. To update: re-mirror the token values from src/app/globals.css and src/tokens/*.ts at the target upstream commit, bump upstreamVersion/upstreamCommit here and in the ATOMLeadGen.html meta tags + footer, then run `npm run check:brand`.",
+  "driftGuard": "scripts/check-brand.mjs asserts canonical tokens are present and legacy/off-ladder colors are absent. Run via `npm run check:brand` or `npm run validate`.",
+  "rollback": "All changes are additive/visual and confined to branch feat/atom-design-system-v1. No routes, data model, or business logic changed. Roll back by reverting the branch merge or restoring the previous ATOMLeadGen.html; the original route /ATOMLeadGen.html is preserved.",
+  "notes": "See docs/ATOM-DESIGN-SYSTEM-ADOPTION.md for the full adoption record, exceptions, and QA."
+}

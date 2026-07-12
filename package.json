@@ -1,0 +1,15 @@
+{
+  "name": "atom-lead-salesos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ATOM SalesOS — Sales Intelligence console. ATOM + Nirmata Holdings design system v2.2.2.",
+  "type": "module",
+  "scripts": {
+    "check:brand": "node scripts/check-brand.mjs",
+    "test": "node --test",
+    "validate": "npm run check:brand && npm run test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
